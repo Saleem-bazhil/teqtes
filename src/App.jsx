@@ -1,10 +1,10 @@
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
+import Hero from './components/Landingpage';
 import Services from './components/Services';
-import Features from './components/Features';
-import HowItWorks from './components/HowItWorks';
+import Products from './components/Product';
+import Features from './components/Future';
+import HowItWorks from './components/Howitsworks';
 import Testimonials from './components/Testimonials';
-import CTA from './components/CTA';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -14,10 +14,10 @@ export default function App() {
       <main>
         <Hero />
         <Services />
+        <Products />
         <Features />
         <HowItWorks />
         <Testimonials />
-        <CTA />
       </main>
       <Footer />
     </div>

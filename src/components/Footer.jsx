@@ -1,87 +1,71 @@
-const footerLinks = {
-  Platform: [
-    { label: 'Services', href: '#services' },
-    { label: 'Cloud Arch', href: '#' },
-    { label: 'Security', href: '#' },
-    { label: 'AI Solutions', href: '#' },
-  ],
-  Company: [
-    { label: 'About Us', href: '#' },
-    { label: 'Careers', href: '#' },
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms', href: '#' },
-  ],
-  Contact: [
-    { label: 'Contact Us', href: '#' },
-    { label: 'Support', href: '#' },
-    { label: 'Sales', href: '#' },
-  ],
-};
+import React from 'react';
 
-export default function Footer() {
+const Footer = () => {
   return (
-    <footer className="pt-20 pb-10 relative border-t border-outline-variant/10">
-      {/* Subtle top gradient */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-5 gap-12 mb-16">
-          {/* Brand column */}
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                <span className="text-surface font-extrabold text-sm">TN</span>
-              </div>
-              <span className="text-xl font-bold text-on-surface tracking-tight">
-                TechNexus
-              </span>
-            </div>
-            <p className="text-on-surface-variant text-sm leading-relaxed max-w-xs">
-              Pioneering the future of enterprise automation with human-centric
-              AI design.
+    <footer className="bg-[#020617] text-gray-400 py-16 px-8 md:px-24">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+          
+          {/* Brand Section */}
+          <div className="space-y-6">
+            <h2 className="text-white text-2xl font-bold">TechNexus</h2>
+            <p className="text-sm leading-relaxed max-w-xs">
+              Pioneering the future of enterprise automation with human-centric AI design.
             </p>
+            <div className="flex space-x-4">
+              <button className="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition">
+                <span className="sr-only">Language</span>
+                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
+              </button>
+              <button className="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition">
+                <span className="sr-only">Social</span>
+                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </button>
+            </div>
           </div>
 
-          {/* Link columns */}
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title}>
-              <h4 className="text-xs font-semibold text-on-surface uppercase tracking-[0.15em] mb-5">
-                {title}
-              </h4>
-              <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-on-surface-variant hover:text-primary transition-colors duration-300"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Platform Links */}
+          <div>
+            <h3 className="text-white font-semibold mb-6">Platform</h3>
+            <ul className="space-y-4 text-sm">
+              <li><a href="#" className="hover:text-white transition">Services</a></li>
+              <li><a href="#" className="hover:text-white transition">Cloud Arch</a></li>
+              <li><a href="#" className="hover:text-white transition">Security</a></li>
+              <li><a href="#" className="hover:text-white transition">AI Solutions</a></li>
+            </ul>
+          </div>
+
+          {/* Company Links */}
+          <div>
+            <h3 className="text-white font-semibold mb-6">Company</h3>
+            <ul className="space-y-4 text-sm">
+              <li><a href="#" className="hover:text-white transition">About Us</a></li>
+              <li><a href="#" className="hover:text-white transition">Careers</a></li>
+              <li><a href="#" className="hover:text-white transition">Privacy Policy</a></li>
+              <li><a href="#" className="hover:text-white transition">Terms</a></li>
+            </ul>
+          </div>
+
+          {/* Contact Links */}
+          <div>
+            <h3 className="text-white font-semibold mb-6">Contact</h3>
+            <ul className="space-y-4 text-sm">
+              <li><a href="#" className="hover:text-white transition">Contact Us</a></li>
+              <li><a href="#" className="hover:text-white transition">Support</a></li>
+              <li><a href="#" className="hover:text-white transition">Sales</a></li>
+            </ul>
+          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 border-t border-outline-variant/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-on-surface-variant">
-            © {new Date().getFullYear()} TechNexus. All rights reserved.
+        {/* Divider and Copyright */}
+        <div className="border-t border-gray-900 pt-10 text-center">
+          <p className="text-xs text-gray-600">
+            © 2024 TechNexus Solutions. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="text-xs text-on-surface-variant hover:text-primary transition-colors">
-              Privacy
-            </a>
-            <a href="#" className="text-xs text-on-surface-variant hover:text-primary transition-colors">
-              Terms
-            </a>
-            <a href="#" className="text-xs text-on-surface-variant hover:text-primary transition-colors">
-              Cookies
-            </a>
-          </div>
         </div>
       </div>
     </footer>
   );
-}
+};
+
+export default Footer;

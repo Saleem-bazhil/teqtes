@@ -1,106 +1,63 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import React from 'react';
 
-const navLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'Products', href: '#products' },
-  { label: 'Features', href: '#features' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Testimonials', href: '#testimonials' },
-];
-
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
+const Navbar = () => {
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'glass border-b border-outline-variant/15 py-3'
-          : 'bg-transparent py-5'
-      }`}
-      id="navbar"
-    >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-            <span className="text-surface font-extrabold text-sm">TN</span>
-          </div>
-          <span className="text-xl font-bold text-on-surface tracking-tight group-hover:text-primary transition-colors">
-            TechNexus
-          </span>
+    <nav className="fixed top-0 left-0 w-full z-50 bg-[#0c1421] text-white py-4 px-6 md:px-12 flex items-center justify-between font-sans">
+      {/* Brand Logo */}
+      <div className="flex items-center gap-2">
+        <span className="text-xl md:text-2xl font-semibold tracking-tight text-white">
+          <span className="text-white">T</span>
+          ech<span className="bg-gradient-to-r from-[#4d9fdf] to-[#c296f8] bg-clip-text text-transparent">Nexus</span>
+        </span>
+      </div>
+
+      {/* Navigation Links */}
+      <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm md:text-base text-gray-400 font-medium">
+        <a href="#services" className="hover:text-white transition-colors duration-300">
+          Services
         </a>
+        <a href="#products" className="hover:text-white transition-colors duration-300">
+          Products
+        </a>
+        <a href="#features" className="hover:text-white transition-colors duration-300">
+          Features
+        </a>
+        <a href="#how-it-works" className="hover:text-white transition-colors duration-300">
+          How It Works
+        </a>
+        <a href="#testimonials" className="hover:text-white transition-colors duration-300">
+          Testimonials
+        </a>
+      </div>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-on-surface-variant text-sm font-medium hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-
-        {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-4">
-          <a href="#" className="text-sm text-on-surface-variant hover:text-primary transition-colors">
-            Sign In
-          </a>
-          <a
-            href="#cta"
-            className="gradient-btn px-5 py-2.5 rounded-xl text-sm font-semibold"
-          >
-            Get Started
-          </a>
-        </div>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-on-surface-variant hover:text-primary transition-colors"
-          id="mobile-menu-toggle"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+      {/* CTA Button */}
+      <div className="hidden md:block">
+        <button className="bg-gradient-to-r from-[#8be9fd] to-[#bca6f2] text-[#0a1520] font-semibold py-2 px-6 rounded-full hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+          Get Started
         </button>
       </div>
 
-      {/* Mobile menu */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-500 ${
-          mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-        }`}
-      >
-        <div className="px-6 py-4 flex flex-col gap-4 bg-surface-container/95 backdrop-blur-xl border-t border-outline-variant/15 mt-3">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="text-on-surface-variant text-sm font-medium hover:text-primary transition-colors py-2"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="#cta"
-            onClick={() => setMobileOpen(false)}
-            className="gradient-btn px-5 py-2.5 rounded-xl text-sm font-semibold text-center mt-2"
+      {/* Mobile Menu Icon (Hamburger) - hidden on md+ screens */}
+      <div className="block md:hidden">
+        <button className="text-white focus:outline-none">
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            Get Started
-          </a>
-        </div>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M4 6h16M4 12h16m-7 6h7"
+            ></path>
+          </svg>
+        </button>
       </div>
     </nav>
   );
-}
+};
+
+export default Navbar;

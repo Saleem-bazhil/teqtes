@@ -1,135 +1,121 @@
-import { motion } from 'framer-motion';
-import { Bot, FileSearch, BarChart3, Cloud } from 'lucide-react';
+import React from 'react';
+import { 
+  Zap, 
+  ShieldCheck, 
+  BarChart3, 
+  Layers, 
+  Globe, 
+  Cpu 
+} from 'lucide-react';
 
-const services = [
-  {
-    icon: Bot,
-    title: 'AI Automation Engine',
-    description:
-      'Leverage generative models and reinforcement learning to automate decision-making processes across your entire infrastructure stack.',
-    color: 'from-primary to-primary-container',
-    glowColor: 'rgba(138, 235, 255, 0.12)',
-  },
-  {
-    icon: FileSearch,
-    title: 'Doc Comparison',
-    description:
-      'Neural-link document analysis with 0.01% error margin. Intelligent parsing across formats.',
-    color: 'from-secondary to-secondary-container',
-    glowColor: 'rgba(208, 188, 255, 0.12)',
-  },
-  {
-    icon: BarChart3,
-    title: 'Data Analytics',
-    description:
-      'Real-time telemetry and predictive insights. Transform raw data into actionable intelligence.',
-    color: 'from-tertiary to-tertiary-container',
-    glowColor: 'rgba(208, 221, 255, 0.12)',
-  },
-  {
-    icon: Cloud,
-    title: 'Cloud Solutions',
-    description:
-      'Distributed multi-cloud orchestration with enterprise-grade security protocols and zero-downtime migrations.',
-    color: 'from-primary-container to-primary',
-    glowColor: 'rgba(34, 211, 238, 0.12)',
-  },
-];
-
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
+const ServicesPage = () => {
+  const services = [
+    {
+      title: "Real-time Processing",
+      description: "Compute millions of data points every second with low latency edge nodes.",
+      icon: <Zap className="w-6 h-6 text-blue-400" />,
+      color: "blue"
     },
-  },
-};
+    {
+      title: "Zero-Trust Security",
+      description: "End-to-end encryption for all data transit and stationary archival.",
+      icon: <ShieldCheck className="w-6 h-6 text-purple-400" />,
+      color: "purple"
+    },
+    {
+      title: "Predictive Analytics",
+      description: "Advanced machine learning models to forecast trends and behaviors.",
+      icon: <BarChart3 className="w-6 h-6 text-cyan-400" />,
+      color: "cyan"
+    },
+    {
+      title: "Seamless Integration",
+      description: "Connect your existing stack with our robust API and native connectors.",
+      icon: <Layers className="w-6 h-6 text-indigo-400" />,
+      color: "indigo"
+    },
+    {
+      title: "Global Infrastructure",
+      description: "Deploy worldwide with automated scaling and regional compliance.",
+      icon: <Globe className="w-6 h-6 text-blue-300" />,
+      color: "blue"
+    },
+    {
+      title: "AI Automation",
+      description: "Self-healing systems that optimize performance without manual input.",
+      icon: <Cpu className="w-6 h-6 text-pink-400" />,
+      color: "pink"
+    }
+  ];
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
-
-export default function Services() {
   return (
-    <section className="py-28 relative" id="services">
-      {/* Background shift */}
-      <div className="absolute inset-0 bg-surface-low/50" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Section header */}
-        <div className="text-center mb-16 px-4">
-          <motion.span 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-xs font-semibold text-primary uppercase tracking-[0.2em] mb-4 block"
-          >
-            Our Services
-          </motion.span>
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-bold tracking-[-0.04em] text-on-surface"
-          >
-            Enterprise-grade solutions
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-on-surface-variant mt-4 max-w-xl mx-auto text-lg leading-relaxed"
-          >
-            Powerful tools designed for scale, built for the modern enterprise.
-          </motion.p>
+    <div className="bg-[#0b0f19] text-white min-h-screen py-24 px-6 font-sans">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Üst Başlık Bölümü */}
+        <div className="text-center mb-20">
+          <span className="text-blue-400 font-bold tracking-[0.3em] text-xs uppercase mb-4 block">
+            OUR CAPABILITIES
+          </span>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+            Everything you need for the <br />
+            <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+              modern enterprise.
+            </span>
+          </h2>
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+            Scalable, secure, and lightning-fast solutions designed to power 
+            the world's most demanding digital infrastructures.
+          </p>
         </div>
 
-        {/* Cards grid */}
-        <motion.div 
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-6"
-        >
-          {services.map((service, idx) => {
-            const Icon = service.icon;
-            return (
-              <motion.div
-                key={idx}
-                variants={item}
-                whileHover={{ y: -5 }}
-                className="gradient-border group cursor-pointer"
-              >
-                <div className="bg-surface-container rounded-2xl p-8 h-full transition-all duration-500 group-hover:bg-surface-high">
-                  {/* Icon */}
-                  <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 transition-transform duration-500`}
-                    style={{
-                      boxShadow: `0 8px 32px ${service.glowColor}`,
-                    }}
-                  >
-                    <Icon size={22} className="text-surface" />
-                  </div>
+        {/* Hizmet Kartları Grid Yapısı */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {services.map((service, index) => (
+            <div 
+              key={index} 
+              className="group relative p-8 bg-[#161b26] rounded-[2rem] border border-gray-800/50 hover:border-blue-500/30 transition-all duration-300 hover:-translate-y-2"
+            >
+              {/* Arka Plan Parlama Efekti (Hover) */}
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 to-purple-600/5 opacity-0 group-hover:opacity-100 rounded-[2rem] transition-opacity" />
+              
+              {/* İkon Konteynırı */}
+              <div className="relative z-10 mb-6 w-14 h-14 rounded-2xl bg-gray-900/50 flex items-center justify-center border border-gray-800 group-hover:border-blue-500/50 transition-colors shadow-lg">
+                {service.icon}
+              </div>
 
-                  {/* Content */}
-                  <h3 className="text-xl font-semibold text-on-surface mb-3 tracking-tight">
-                    {service.title}
-                  </h3>
-                  <p className="text-on-surface-variant leading-relaxed text-[15px]">
-                    {service.description}
-                  </p>
+              {/* Metin İçeriği */}
+              <div className="relative z-10">
+                <h3 className="text-xl font-bold mb-3 group-hover:text-blue-400 transition-colors">
+                  {service.title}
+                </h3>
+                <p className="text-gray-400 leading-relaxed text-sm">
+                  {service.description}
+                </p>
+              </div>
 
-                  {/* Hover accent line */}
-                  <div className="mt-6 h-[2px] w-0 group-hover:w-16 bg-gradient-to-r from-primary to-secondary transition-all duration-500" />
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+              {/* Dekoratif Alt Çizgi */}
+              <div className="absolute bottom-6 right-8 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-2">
+                 <div className="w-8 h-[2px] bg-blue-500/50 rounded-full" />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Alt Bilgi / CTA (Opsiyonel) */}
+        <div className="mt-20 p-1 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-transparent rounded-3xl">
+           <div className="bg-[#0b0f19] p-8 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-6">
+              <p className="text-gray-300 italic text-sm">
+                Need a custom solution for your specific industry requirements?
+              </p>
+              <button className="px-8 py-3 bg-blue-600 hover:bg-blue-500 rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(37,99,235,0.3)]">
+                Contact Our Experts
+              </button>
+           </div>
+        </div>
       </div>
-    </section>
+    </div>
   );
-}
+};
+
+export default ServicesPage;
