@@ -49,7 +49,7 @@ const ServicesPage = () => {
   ];
 
   return (
-    <div className="bg-[#0b0f19] text-white min-h-screen py-24 px-6 font-sans">
+    <div id="services" className="bg-[#0b0f19] text-white min-h-screen py-24 px-6 font-sans">
       <div className="max-w-7xl mx-auto">
         
         {/* Üst Başlık Bölümü */}

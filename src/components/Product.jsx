@@ -3,7 +3,7 @@ import { Sparkles, FileSearch, BarChart4, Cloud } from 'lucide-react';
 
 const EnterpriseSolutions = () => {
   return (
-    <div className="bg-[#0b0f19] text-white min-h-screen py-20 px-6 font-sans">
+    <div id="products" className="bg-[#0b0f19] text-white min-h-screen py-20 px-6 font-sans">
       <div className="max-w-7xl mx-auto">
         
         {/* Üst Başlık Bölümü */}

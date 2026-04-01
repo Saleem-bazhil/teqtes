@@ -30,7 +30,7 @@ const IntegrationSteps = () => {
   ];
 
   return (
-    <div className="bg-[#0b0f19] text-white py-16 px-4 font-sans">
+    <div id="how-it-works" className="bg-[#0b0f19] text-white py-16 px-4 font-sans">
       <div className="max-w-6xl mx-auto text-center">
         {/* Başlık */}
         <h2 className="text-3xl md:text-4xl font-bold mb-16">

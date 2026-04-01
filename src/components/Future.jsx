@@ -3,7 +3,7 @@ import { TrendingUp, ShieldCheck } from 'lucide-react';
 
 const ControlCenter = () => {
   return (
-    <section className="bg-[#0b0f19] text-white py-20 px-6 min-h-[600px] flex items-center">
+    <section id="features" className="bg-[#0b0f19] text-white py-20 px-6 min-h-[600px] flex items-center">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         
         {/* Sol Taraf: Görsel/Grafik Alanı */}

@@ -20,7 +20,7 @@ const TestimonialsAndCTA = () => {
   ];
 
   return (
-    <div className="bg-[#0f111a] text-white py-20 px-6 font-sans">
+    <div id="testimonials" className="bg-[#0f111a] text-white py-20 px-6 font-sans">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
