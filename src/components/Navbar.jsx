@@ -7,7 +7,7 @@ const Navbar = () => {
       <div className="flex items-center gap-2">
         <span className="text-xl md:text-2xl font-semibold tracking-tight text-white">
           <span className="text-white">T</span>
-          ech<span className="bg-gradient-to-r from-[#4d9fdf] to-[#c296f8] bg-clip-text text-transparent">Nexus</span>
+          eq<span className="bg-gradient-to-r from-[#4d9fdf] to-[#c296f8] bg-clip-text text-transparent">tus</span>
         </span>
       </div>
 

@@ -8,7 +8,7 @@ const Footer = () => {
           
           {/* Brand Section */}
           <div className="space-y-6">
-            <h2 className="text-white text-2xl font-bold">TechNexus</h2>
+            <h2 className="text-white text-2xl font-bold">Teqtus</h2>
             <p className="text-sm leading-relaxed max-w-xs">
               Pioneering the future of enterprise automation with human-centric AI design.
             </p>
@@ -60,7 +60,7 @@ const Footer = () => {
         {/* Divider and Copyright */}
         <div className="border-t border-gray-900 pt-10 text-center">
           <p className="text-xs text-gray-600">
-            © 2024 TechNexus Solutions. All rights reserved.
+            © 2024 Teqtus Solutions. All rights reserved.
           </p>
         </div>
       </div>
